@@ -42,11 +42,11 @@ h1 { font-family:"Fredoka One",cursive; font-size:2.1em; text-align:center; colo
 .ev-lbl{font-family:"Fredoka One",cursive;font-size:.82em;color:#ff6b6b;background:#fff3f3;border-radius:8px;padding:3px 10px;display:inline-block;margin-bottom:8px}
 .choices{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .cb{padding:10px 16px;border-radius:14px;border:none;font-family:"Nunito",sans-serif;font-size:.9em;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 3px 8px rgba(0,0,0,.15);text-align:left;display:flex;align-items:center;gap:10px}
-.cb:hover{transform:translateY(-2px) scale(1.02)}
-.c-safe{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);color:#1b5e20;border:2px solid #81c784}
-.c-risky{background:linear-gradient(135deg,#fff8e1,#ffecb3);color:#5d4037;border:2px solid #ffca28}
-.c-danger{background:linear-gradient(135deg,#fce4ec,#f8bbd0);color:#880e4f;border:2px solid #f48fb1}
-.c-wild{background:linear-gradient(135deg,#e8eaf6,#c5cae9);color:#1a237e;border:2px solid #9fa8da}
+.cb:hover{transform:translateY(-2px) scale(1.02)}.c-gray{background:#f0f0f0;color:#333;border:2px solid #bbb}
+.c-safe{background:#f0f0f0;color:#333;border:2px solid #bbb}
+.c-risky{background:#f0f0f0;color:#333;border:2px solid #bbb}
+.c-danger{background:#f0f0f0;color:#333;border:2px solid #bbb}
+.c-wild{background:#f0f0f0;color:#333;border:2px solid #bbb}
 .ci{font-size:1.3em}
 .op{background:linear-gradient(135deg,#f8f9fa,#e9ecef);border-radius:16px;padding:14px;margin-bottom:10px;text-align:left}
 .ot{font-family:"Fredoka One",cursive;font-size:1.1em;margin-bottom:6px}
@@ -302,10 +302,11 @@ ea.innerHTML="<div style='font-size:.72em;color:#aaa;margin-bottom:4px'>Event "+
 "<div class='pc'>"+anEmoji+" + "+dance.e+"</div>"+
 "<div class='pd'>"+tmpl.desc(peer.name,animal,dance.n,dance.d)+"</div>"+
 "</div>";
+var shuffledChoices=shuf(tmpl.choices.map(function(x,idx){return {ch:x,origIdx:idx};}));
 var ch="<div class='choices'>";
-for(var i=0;i<tmpl.choices.length;i++){
-var c=tmpl.choices[i];
-ch+="<button class='cb "+c.c+"' onclick='choose("+i+")'>"+
+for(var i=0;i<shuffledChoices.length;i++){
+var c=shuffledChoices[i].ch;var origI=shuffledChoices[i].origIdx;
+ch+="<button class='cb c-gray' onclick='choose("+origI+")'>"+
 "<span class='ci'>"+c.i+"</span><span>"+c.l+"</span></button>";
 }
 ch+="</div>";
